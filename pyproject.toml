@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pollbench"
+version = "0.1.0"
+description = "Measures how fast a game controller really reports to a Windows PC"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "nobackhand" }]
+keywords = ["gamepad", "controller", "polling rate", "jitter", "input lag", "dualsense"]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Games/Entertainment",
+    "Topic :: System :: Benchmark",
+]
+dependencies = [
+    "hidapi>=0.14.0",
+    "pyfiglet>=1.0",
+    "rich>=13.7",
+]
+
+[project.urls]
+Homepage = "https://github.com/nobackhand/gamepad-pollbench"
+Issues = "https://github.com/nobackhand/gamepad-pollbench/issues"
+Changelog = "https://github.com/nobackhand/gamepad-pollbench/blob/main/CHANGELOG.md"
+
+[project.scripts]
+pollbench = "pollbench.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["pollbench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
