@@ -92,10 +92,14 @@ def foreground_app() -> str:
 
 
 def clear_stop_request() -> None:
-    try:
-        STOP_FILE.unlink(missing_ok=True)
-    except OSError:
-        pass
+    # Windows refuses to remove a file while `pollbench stop` is still writing
+    # it or a virus scanner looks at it. That takes a moment, so try again.
+    for _ in range(50):
+        try:
+            STOP_FILE.unlink(missing_ok=True)
+            return
+        except OSError:
+            time.sleep(0.01)
 
 
 def request_stop(wait_s: float = 4.0) -> bool:

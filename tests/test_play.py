@@ -112,6 +112,14 @@ def test_stop_is_answered_by_a_play_session():
     assert play.request_stop(wait_s=5) is True
 
 
+def test_stop_request_is_removed_even_if_the_file_is_still_open():
+    play.STOP_FILE.parent.mkdir(parents=True, exist_ok=True)
+    file = play.STOP_FILE.open("w")  # Windows does not remove an open file
+    threading.Timer(0.1, file.close).start()
+    play.clear_stop_request()
+    assert not play.STOP_FILE.exists()
+
+
 def test_yielding_is_lower_than_the_default():
     for a, b in zip(PRIORITY_PROFILES["yield"], PRIORITY_PROFILES["measure"]):
         assert a < b
